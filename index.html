@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modern Portfolio</title>
+
+    <style>
+        /* ---------- GLOBAL STYLES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        /* ---------- FADE UP ANIMATION ---------- */
+        section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* ---------- TYPING ANIMATION ---------- */
+        .cursor {
+            animation: blink 1s infinite;
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 180px;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        /* ---------- SKILLS ---------- */
+        .skills span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 16px;
+            margin: 8px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .skills span:hover {
+            background: white;
+            color: #2c5364;
+            transform: scale(1.1);
+        }
+
+        /* ---------- PROJECTS ---------- */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 14px;
+            transition: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ---------- BUTTON ---------- */
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: white;
+            color: #2c5364;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>R. Pushpanjali</h1>
+            <p>
+                <span id="typing"></span><span class="cursor">|</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section>
+        <h2>About Me</h2>
+        <div class="about">
+            <img src="c:\Users\pushp\OneDrive\사진\WhatsApp Image 2026-02-05 at 8.50.31 PM.jpeg" alt="Profile">
+            <p>
+                I am a passionate web developer focused on building modern,
+                responsive, and animated websites using HTML and CSS.
+            </p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+        <h2>Skills</h2>
+        <div class="skills">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Graphic Design</span>
+            <span>Responsive Design</span>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section>
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="project-card">
+                <h3>Portfolio Website</h3>
+                <p>Animated personal portfolio using HTML & CSS.</p>
+            </div>
+            <div class="project-card">
+                <h3>Loan Approval</h3>
+                <p>Loan approval system using ML & Linear Regression.</p>
+            </div>
+            <div class="project-card">
+                <h3>Job Board UI</h3>
+                <p>Clean job listing interface design.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUME -->
+    <section>
+        <h2>Resume</h2>
+        <a href="c:\Users\pushp\Downloads\RAYAVARAPU PUSHPANJALI RESUME.pdf" class="btn" download>Download Resume</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+        <h2>Contact</h2>
+        <p>Email: pushpanjali260305@gmail.com</p>
+        <p>Phone: +91 7658963755</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 R Pushpanjali | Designed with ❤️</p>
+    </footer>
+
+    <!-- ---------- JAVASCRIPT ---------- -->
+    <script>
+        /* Typing Animation */
+        const texts = ["Web Developer", "Designer", "Learner"];
+        let index = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing");
+
+        function typeEffect() {
+            const currentText = texts[index];
+
+            if (!isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentText.length) {
+                    setTimeout(() => isDeleting = true, 1000);
+                }
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    index = (index + 1) % texts.length;
+                }
+            }
+
+            setTimeout(typeEffect, isDeleting ? 60 : 100);
+        }
+        typeEffect();
+
+        /* Scroll Animation */
+        const sections = document.querySelectorAll("section");
+
+        const revealOnScroll = () => {
+            const triggerBottom = window.innerHeight * 0.85;
+
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < triggerBottom) {
+                    section.classList.add("show");
+                }
+            });
+        };
+
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
+    </script>
+
+</body>
+
+</html>
